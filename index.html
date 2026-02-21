@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>prod.vostok | Presets</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+html{scroll-behavior:smooth;}
+body{
+margin:0;
+font-family:'Montserrat', sans-serif;
+color:white;
+background:#0b0b0b;
+overflow-x:hidden;
+}
+
+/* Fondo animado */
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:radial-gradient(circle at 30% 30%, rgba(255,0,0,0.08), transparent 40%),
+           radial-gradient(circle at 70% 60%, rgba(255,0,0,0.05), transparent 40%);
+animation:moveBg 15s linear infinite alternate;
+z-index:-1;
+}
+@keyframes moveBg{
+from{transform:translate(0,0);}
+to{transform:translate(-10%, -10%);}
+}
+
+/* HEADER */
+header{
+padding:70px 20px 40px;
+text-align:center;
+}
+.logo-text{
+font-size:34px;
+font-weight:800;
+letter-spacing:4px;
+}
+.sub{
+color:#777;
+font-size:13px;
+letter-spacing:2px;
+margin-top:8px;
+}
+
+/* PRESETS */
+.presets{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+padding:50px 20px;
+align-items:stretch;
+}
+
+/* CARD */
+.card{
+background:rgba(20,20,20,0.85);
+backdrop-filter:blur(8px);
+padding:25px;
+border-radius:18px;
+width:300px;
+border:1px solid #1f1f1f;
+display:flex;
+flex-direction:column;
+transition:.5s;
+position:relative;
+overflow:hidden;
+opacity:0;
+transform:translateY(60px);
+}
+.card.visible{
+opacity:1;
+transform:translateY(0);
+}
+.card:hover{
+transform:translateY(-10px);
+border:1px solid #ff2a2a;
+box-shadow:0 10px 30px rgba(255,0,0,0.15);
+}
+.card::before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(120deg, transparent, rgba(255,0,0,0.2), transparent);
+transition:0.8s;
+}
+.card:hover::before{left:100%;}
+.card img{
+width:100%;
+height:280px;
+object-fit:cover;
+border-radius:12px;
+transition:.5s;
+}
+.card:hover img{transform:scale(1.07);}
+
+.card-content{
+display:flex;
+flex-direction:column;
+flex:1;
+}
+h2{font-size:17px;margin-top:15px;}
+.price{color:#00ff99;font-size:20px;font-weight:700;margin:10px 0;}
+.desc{font-size:13px;color:#aaa;margin-bottom:10px;}
+.req{font-size:12px;color:#666;line-height:1.6;margin-bottom:15px;}
+
+.preview-btn{
+margin-bottom:15px;
+padding:9px;
+width:100%;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:600;
+background:#1c1c1c;
+color:#fff;
+transition:.3s;
+}
+.preview-btn:hover{
+background:#ff2a2a;
+box-shadow:0 0 15px #ff2a2a;
+}
+.buy-btn{
+margin-top:auto;
+padding:13px;
+width:100%;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:700;
+letter-spacing:1px;
+background:#ff1e1e;
+color:white;
+transition:.3s;
+}
+.buy-btn:hover{
+background:#ff3838;
+box-shadow:0 0 20px #ff1e1e;
+transform:scale(1.05);
+}
+
+footer{
+margin-top:80px;
+padding:40px 20px;
+background:#0d0d0d;
+text-align:center;
+color:#aaa;
+font-size:14px;
+}
+.socials{
+margin-top:20px;
+display:flex;
+justify-content:center;
+gap:30px;
+}
+.socials a{
+color:#aaa;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+}
+.socials a:hover{color:#ff2a2a;}
+
+.floating-instagram{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#ff1e1e;
+color:white;
+padding:14px 18px;
+border-radius:50px;
+font-weight:700;
+text-decoration:none;
+box-shadow:0 0 20px rgba(255,0,0,0.5);
+transition:.3s;
+z-index:999;
+}
+.floating-instagram:hover{
+transform:scale(1.1);
+background:#ff3838;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo-text">prod.vostok</div>
+<div class="sub">PROFESSIONAL VOCAL PRESETS</div>
+</header>
+
+<section class="presets">
+
+<!-- SALAS -->
+<div class="card">
+<img src="salastkbron.jpg">
+<div class="card-content">
+<h2>TROPICANA SALAS – Preset</h2>
+<div class="price">$8 USD</div>
+<div class="desc">Compatible con FL Studio 24 en adelante.</div>
+<button class="preview-btn" onclick="toggleAudio()">▶ PREVIEW</button>
+<audio id="salasAudio" src="SALAS (TEMPLATE).wav"></audio>
+<div class="req">
+Waves<br>FabFilter<br>Slate Digital (Fresh Air)<br>SIR Audio Tools (Standard Clip)
+</div>
+<button class="buy-btn" onclick="comprarPreset('TROPICANA SALAS – Preset')">COMPRAR</button>
+</div>
+</div>
+
+<!-- SHAKO -->
+<div class="card">
+<img src="shako.jpg">
+<div class="card-content">
+<h2>SHAKO – Preset</h2>
+<div class="price">$8 USD</div>
+<div class="desc">Compatible con FL Studio 24 en adelante.</div>
+<div class="req">
+Waves<br>FabFilter<br>Antares (Mic Mod)
+</div>
+<button class="buy-btn" onclick="comprarPreset('SHAKO – Preset')">COMPRAR</button>
+</div>
+</div>
+
+<!-- SIXUP -->
+<div class="card">
+<img src="sixup.jpg">
+<div class="card-content">
+<h2>SIXUP – Preset</h2>
+<div class="price">$8 USD</div>
+<div class="desc">Compatible con FL Studio 24 en adelante.</div>
+<div class="req">
+Waves<br>FabFilter<br>Antares (Mic Mod)
+</div>
+<button class="buy-btn" onclick="comprarPreset('SIXUP – Preset')">COMPRAR</button>
+</div>
+</div>
+
+<!-- PERSONALIZADO -->
+<div class="card">
+<img src="logo-vostok.png">
+<div class="card-content">
+<h2>PRESET PERSONALIZADO</h2>
+<div class="price">$10 USD</div>
+<div class="desc">Preset hecho a medida para tu voz.</div>
+<div class="req">
+Solo trabajamos con:<br>Waves<br>Antares<br>FabFilter<br>Plugins nativos de FL Studio
+</div>
+<button class="buy-btn" onclick="comprarPreset('PRESET PERSONALIZADO')">SOLICITAR</button>
+</div>
+</div>
+
+<!-- URBAN VOCAL -->
+<div class="card">
+<img src="urban vocal preset.png">
+<div class="card-content">
+<h2>URBAN VOCAL – Preset</h2>
+<div class="price">$8 USD</div>
+<div class="desc">Compatible con FL Studio 24 en adelante.</div>
+<div class="req">
+Waves<br>FabFilter<br>Antares<br>Plugins nativos de FL Studio
+</div>
+<button class="buy-btn" onclick="comprarPreset('URBAN VOCAL – Preset')">COMPRAR</button>
+</div>
+</div>
+
+<!-- TRAP -->
+<div class="card">
+<img src="trap.png">
+<div class="card-content">
+<h2>TRAP ESSENTIAL NATIVE – Preset</h2>
+<div class="price">$8 USD</div>
+<div class="desc">Compatible con FL Studio 24 en adelante.</div>
+<div class="req">
+Plugins nativos de FL Studio
+</div>
+<button class="buy-btn" onclick="comprarPreset('TRAP ESSENTIAL NATIVE – Preset')">COMPRAR</button>
+</div>
+</div>
+
+</section>
+
+<footer>
+<div>© 2026 prod.vostok</div>
+<div class="socials">
+<a href="https://instagram.com/prod.vostok" target="_blank">Instagram</a>
+<a href="https://youtube.com/" target="_blank">YouTube</a>
+<a href="mailto:Prodvostok0@gmail.com">Gmail</a>
+</div>
+</footer>
+
+<a href="https://instagram.com/prod.vostok" target="_blank" class="floating-instagram">Instagram</a>
+
+<script>
+function comprarPreset(nombrePreset){
+let mensaje = "Hola, quiero comprar el " + nombrePreset;
+navigator.clipboard.writeText(mensaje);
+alert("Mensaje copiado. Envíalo por Instagram a @prod.vostok");
+window.open("https://instagram.com/prod.vostok","_blank");
+}
+
+function toggleAudio(){
+let audio = document.getElementById("salasAudio");
+let btn = document.querySelector(".preview-btn");
+if(audio.paused){
+audio.play();
+btn.innerHTML = "⏸ PAUSAR";
+}else{
+audio.pause();
+btn.innerHTML = "▶ PREVIEW";
+}
+}
+
+const cards = document.querySelectorAll(".card");
+window.addEventListener("scroll", ()=>{
+cards.forEach(card=>{
+const rect = card.getBoundingClientRect();
+if(rect.top < window.innerHeight - 100){
+card.classList.add("visible");
+}
+});
+});
+</script>
+
+</body>
+</html>
